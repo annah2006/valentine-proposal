@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💘</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg,#ff4e8d,#ff85b3);
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.container {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 25px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 0 30px rgba(0,0,0,.2);
+  animation: pop .8s ease;
+}
+
+@keyframes pop {
+  from {transform: scale(.7);opacity:0}
+  to {transform: scale(1);opacity:1}
+}
+
+img {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid white;
+  margin: 15px 0;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+p {
+  font-size: 18px;
+}
+
+.buttons {
+  margin-top: 20px;
+  position: relative;
+  height: 100px;
+}
+
+button {
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 18px;
+  cursor: pointer;
+  position: absolute;
+}
+
+#yes {
+  background: #fff;
+  color: hotpink;
+  left: 30px;
+}
+
+#no {
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+  right: 30px;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<div class="container">
+
+  <h1 id="title"></h1>
+
+  <img id="photo" />
+
+  <p id="msg"></p>
+
+  <div class="buttons">
+
+    <button id="yes">YES 😍</button>
+    <button id="no">No 😅</button>
+
+  </div>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+const from = params.get("from") || "Someone";
+const to = params.get("to") || "You";
+const img = params.get("img");
+
+document.getElementById("title").innerText =
+  `Hey ${to} 💖`;
+
+document.getElementById("msg").innerText =
+  `${from} wants to be your Valentine 💘`;
+
+if(img){
+  document.getElementById("photo").src = img;
+}else{
+  document.getElementById("photo").style.display="none";
+}
+
+/* No button escape */
+
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+function moveButton(){
+  const x = Math.random() * 250;
+  const y = Math.random() * 60;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+/* Yes button */
+
+document.getElementById("yes").onc
